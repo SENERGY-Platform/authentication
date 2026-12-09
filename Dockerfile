@@ -1,4 +1,4 @@
-ARG KEYCLOAK_IMAGE=quay.io/keycloak/keycloak:26.7.5
+ARG KEYCLOAK_IMAGE=quay.io/keycloak/keycloak:26.8.2
 
 FROM maven:3.9-eclipse-temurin-21 AS listener-builder
 WORKDIR /jwt-grant-links
@@ -10,6 +10,7 @@ FROM ${KEYCLOAK_IMAGE} AS builder
 COPY --from=listener-builder /jwt-grant-links/target/jwt-grant-links-1.0.0.jar /opt/keycloak/providers/jwt-grant-links.jar
 ENV KC_DB=postgres
 ENV KC_FEATURES=token-exchange,admin-fine-grained-authz:v1
+ENV KC_FEATURES_DISABLED=scim-api
 ENV KC_HTTP_ENABLED=true
 ENV KC_HOSTNAME_STRICT=false
 ENV KC_HTTP_RELATIVE_PATH=/auth
@@ -32,6 +33,7 @@ COPY --from=theme-builder /keycloak-themes/dist_keycloak/keycloak-theme-for-kc-a
 COPY --from=listener-builder /jwt-grant-links/target/jwt-grant-links-1.0.0.jar /opt/keycloak/providers/jwt-grant-links.jar
 ENV KC_DB=postgres
 ENV KC_FEATURES=token-exchange,admin-fine-grained-authz:v1
+ENV KC_FEATURES_DISABLED=scim-api
 ENV KC_HTTP_ENABLED=true
 ENV KC_HOSTNAME_STRICT=false
 ENV KC_HTTP_RELATIVE_PATH=/auth
