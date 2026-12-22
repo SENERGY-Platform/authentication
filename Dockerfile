@@ -1,6 +1,6 @@
 ARG KEYCLOAK_IMAGE=quay.io/keycloak/keycloak:26.8.2
 
-FROM maven:3.9-eclipse-temurin-21 AS listener-builder
+FROM maven:3.10.0-eclipse-temurin-27 AS listener-builder
 WORKDIR /jwt-grant-links
 COPY jwt-grant-links/pom.xml .
 COPY jwt-grant-links/src src
